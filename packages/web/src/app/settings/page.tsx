@@ -579,7 +579,7 @@ function WideSettings({
       >
         <div
           data-sticky
-          className="sticky top-[calc(var(--top-bar,0px)+2.5rem+env(safe-area-inset-top))] z-[1] flex max-h-[calc(100dvh-var(--top-bar,0px)-var(--nav-bar,0px)-var(--mini-bar,0px)-4rem-env(safe-area-inset-top))] flex-col gap-3 self-start"
+          className="sticky top-[calc(var(--top-bar,0px)+2.5rem+env(safe-area-inset-top))] z-[1] flex max-h-[calc(100dvh-var(--top-bar,0px)-var(--nav-bar,0px)-var(--mini-bar,0px)-2.5rem-env(safe-area-inset-top))] flex-col gap-3 self-start"
         >
           <h1 data-ui="page-title" className="mb-3 text-3xl font-bold">
             <Trans>Settings</Trans>
@@ -589,7 +589,7 @@ function WideSettings({
           <TabsList
             data-ui="settings-tabs"
             data-nav-enter="[role=tab][data-state=active]"
-            className="min-h-0 overflow-y-auto"
+            className="min-h-0 overflow-y-auto pb-6"
           >
             {grouped(all).map(([group, items]) => (
               <Card
