@@ -580,7 +580,7 @@ function WideSettings({
         indicatorClass="group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[--ring] [[data-tv]_&]:group-focus-visible:bg-white/20 [[data-tv]_&]:group-focus-visible:outline-none [html[data-pointer-focus]_&]:!outline-none"
         listClass="block h-fit w-full space-y-3"
       >
-        <div className="flex min-h-0 flex-col gap-3">
+        <div data-sticky className="sticky top-0 flex min-h-0 flex-col gap-3">
           <h1 data-ui="page-title" className="mb-3 flex-none text-3xl font-bold">
             <Trans>Settings</Trans>
           </h1>
