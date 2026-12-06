@@ -559,14 +559,17 @@ function WideSettings({
   const onBlurTab = React.useCallback(() => setFocused(null), []);
 
   return (
-    <PageBody>
+    <div
+      data-ui="page-body"
+      className="relative z-[1] h-[calc(100dvh-var(--top-bar,0px)-var(--nav-bar,0px)-var(--mini-bar,0px))] overflow-hidden px-4 pt-[calc(2.5rem+env(safe-area-inset-top))] lg:ps-0 lg:pe-10"
+    >
       <Tabs
         value={searching ? '' : shown}
         onValueChange={open}
         activationMode="manual"
         marked={focused ?? undefined}
         variant="pill"
-        className="grid w-full grid-cols-[240px,1fr] gap-6"
+        className="grid h-full w-full grid-cols-[240px,1fr] gap-6"
         triggerClass={cn(
           'h-9 w-full justify-start rounded-lg border-0 px-3 text-base',
           'data-[state=active]:bg-[--subtle] data-[state=active]:text-white dark:hover:text-white',
@@ -577,11 +580,8 @@ function WideSettings({
         indicatorClass="group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[--ring] [[data-tv]_&]:group-focus-visible:bg-white/20 [[data-tv]_&]:group-focus-visible:outline-none [html[data-pointer-focus]_&]:!outline-none"
         listClass="block h-fit w-full space-y-3"
       >
-        <div
-          data-sticky
-          className="sticky top-[calc(var(--top-bar,0px)+2.5rem+env(safe-area-inset-top))] z-[1] flex max-h-[calc(100dvh-var(--top-bar,0px)-var(--nav-bar,0px)-var(--mini-bar,0px)-2.5rem-env(safe-area-inset-top))] flex-col gap-3 self-start"
-        >
-          <h1 data-ui="page-title" className="mb-3 text-3xl font-bold">
+        <div className="flex min-h-0 flex-col gap-3">
+          <h1 data-ui="page-title" className="mb-3 flex-none text-3xl font-bold">
             <Trans>Settings</Trans>
           </h1>
           {whoseField}
@@ -589,7 +589,7 @@ function WideSettings({
           <TabsList
             data-ui="settings-tabs"
             data-nav-enter="[role=tab][data-state=active]"
-            className="min-h-0 overflow-y-auto pb-6"
+            className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-6 pt-1"
           >
             {grouped(all).map(([group, items]) => (
               <Card
@@ -616,7 +616,7 @@ function WideSettings({
             <DonateButton onClick={onDonate} />
           </TabsList>
         </div>
-        <div className="min-w-0">
+        <div className="-mx-1 min-h-0 min-w-0 overflow-y-auto px-1 pb-16 pt-1">
           {searching ? (
             <SearchResults all={all} words={words} />
           ) : (
@@ -624,7 +624,7 @@ function WideSettings({
           )}
         </div>
       </Tabs>
-    </PageBody>
+    </div>
   );
 }
 
